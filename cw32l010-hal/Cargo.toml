@@ -7,7 +7,7 @@ description = "HAL for the WHXY CW32L010 (Cortex-M0+, 64 KiB Flash / 4 KiB SRAM)
 repository.workspace = true
 keywords.workspace = true
 categories.workspace = true
-readme = "../README.md"
+readme = "README.md"
 
 [dependencies]
 cw32l010-rs-pac = { workspace = true }
