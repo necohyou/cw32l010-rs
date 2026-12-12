@@ -1,0 +1,26 @@
+[package]
+name = "cw32l010-hal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "HAL for the WHXY CW32L010 (Cortex-M0+, 64 KiB Flash / 4 KiB SRAM)"
+keywords.workspace = true
+categories.workspace = true
+readme = "../README.md"
+
+[dependencies]
+cw32l010-pac = { workspace = true }
+cortex-m = { workspace = true }
+embedded-hal = { workspace = true }
+embedded-hal-nb = { workspace = true }
+embedded-io = { workspace = true }
+nb = { workspace = true }
+
+[features]
+default = []
+# 使能 PAC 的中断向量表 / cortex-m-rt device 支持
+rt = ["cw32l010-pac/rt"]
+
+[package.metadata.docs.rs]
+features = ["rt"]
+targets = ["thumbv6m-none-eabi"]

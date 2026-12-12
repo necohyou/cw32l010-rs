@@ -1,0 +1,16 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+# cortex-m-rt 提供 link.x，它会 INCLUDE memory.x；
+# cw32l010-pac 的 build.rs 在 rt 特性下提供 device.x（中断向量表）。
+rustflags = [
+  "-C", "link-arg=-Tlink.x",
+]
+
+# probe-rs 0.32+ 已内置 "CW32L0 Series" 目标描述，可直接用芯片名。
+# --restore-unwritten：Flash 编程前不整片擦除，保留未写入扇区。
+# --speed 4000：J-Link 的默认 SWD 只有 400 kHz，而 J-Link-OB 上限是 4000 kHz
+#   （Supported speeds: base_freq 96 MHz / min_div 24）。显式设为 4000 可把烧录
+#   从约 2.4 s 降到约 1.5 s；DAPLink/WCH-Link 不受此参数影响（CMSIS-DAP 走自己的默认值）。
+runner = "probe-rs run --chip CW32L010x8 --speed 4000 --restore-unwritten"

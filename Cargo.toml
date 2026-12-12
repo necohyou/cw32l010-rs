@@ -1,0 +1,46 @@
+# CW32L010 Rust 嵌入式工作区（仅适配 CW32L010 单芯片）
+#
+#   cw32l010-pac  : 由厂商 CMSIS-SVD 经 svd2pac 生成的寄存器访问层
+#   cw32l010-hal  : 本项目的 HAL（参考 rp-hal / stm32f1xx-hal 的 API 风格）
+#   examples      : 可烧录的示例程序（probe-rs runner 见 .cargo/config.toml）
+
+[workspace]
+resolver = "2"
+members = ["cw32l010-pac", "cw32l010-hal"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust HAL for the WHXY CW32L010 (Cortex-M0+) microcontroller"
+keywords = ["no-std", "embedded", "cortex-m", "cw32l010"]
+categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc"]
+
+[workspace.dependencies]
+cw32l010-pac = { path = "cw32l010-pac", version = "0.1.0", features = ["all"] }
+cw32l010-hal = { path = "cw32l010-hal", version = "0.1.0" }
+
+# embedded-hal 生态：1.0 为主，同时保留 0.2 与 nb 兼容层
+embedded-hal = "1.0.0"
+embedded-hal-nb = "1.0.0"
+embedded-io = "0.7.1"
+nb = "1.1.0"
+
+# Cortex-M 运行时（0.7.10 / 0.7.7 为当前 0.7 系列最新）
+cortex-m = { version = "0.7.10", features = ["critical-section-single-core"] }
+cortex-m-rt = "0.7.7"
+panic-halt = "1.0.0"
+
+# 尽量优化体积：CW32L010 只有 64 KiB Flash / 4 KiB SRAM
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = 2
+strip = false
+panic = "abort"
+
+[profile.dev]
+opt-level = "s"
+debug = 2
+panic = "abort"
