@@ -23,7 +23,7 @@
 # Generated from SVD 1.2, with svd2pac 0.8.0 on Tue, 10 Nov 2026 17:28:20 +0000
 
 [package]
-name = "cw32l010-pac"
+name = "cw32l010-rs-pac"
 version = "0.1.0"
 authors = ["cw32l010-rs contributors"]
 edition = "2021"

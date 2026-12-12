@@ -1,5 +1,5 @@
 [package]
-name = "cw32l010-hal"
+name = "cw32l010-rs"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ categories.workspace = true
 readme = "../README.md"
 
 [dependencies]
-cw32l010-pac = { workspace = true }
+cw32l010-rs-pac = { workspace = true }
 cortex-m = { workspace = true }
 embedded-hal = { workspace = true }
 embedded-hal-nb = { workspace = true }
@@ -20,7 +20,7 @@ nb = { workspace = true }
 [features]
 default = []
 # 使能 PAC 的中断向量表 / cortex-m-rt device 支持
-rt = ["cw32l010-pac/rt"]
+rt = ["cw32l010-rs-pac/rt"]
 
 [package.metadata.docs.rs]
 features = ["rt"]

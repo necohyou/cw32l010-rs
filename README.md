@@ -7,8 +7,8 @@
 
 | crate | 说明 |
 | --- | --- |
-| [`cw32l010-pac`](cw32l010-pac/) | 外设访问层，由官方 SVD 经 `svd2pac` 生成；每个外设一个 feature，可按需裁剪 |
-| [`cw32l010-hal`](cw32l010-hal/) | HAL：RCC、GPIO、UART、SPI、I2C（主/从）、ADC、GTIM、ATIM、LPTIM、RTC、CRC、FLASH、IWDT、VC |
+| [`cw32l010-rs-pac`](cw32l010-pac/) | 外设访问层，由官方 SVD 经 `svd2pac` 生成；每个外设一个 feature，可按需裁剪 |
+| [`cw32l010-rs`](cw32l010-hal/) | HAL：RCC、GPIO、UART、SPI、I2C（主/从）、ADC、GTIM、ATIM、LPTIM、RTC、CRC、FLASH、IWDT、VC |
 
 两个 crate 都是 `no_std` / `no-alloc`，适配 `thumbv6m-none-eabi`。
 
@@ -27,7 +27,7 @@
 ```toml
 # Cargo.toml
 [dependencies]
-cw32l010-hal = { version = "0.1", features = ["rt"] }
+cw32l010-rs = { version = "0.1", features = ["rt"] }
 cortex-m-rt = "0.7"
 panic-halt = "1"
 ```
@@ -42,7 +42,7 @@ target = "thumbv6m-none-eabi"
 rustflags = ["-C", "link-arg=-Tlink.x"]
 ```
 
-`cw32l010-pac` 在 `rt` feature 下会自动把 `device.x`（中断向量）和 `memory.x`
+`cw32l010-rs-pac` 在 `rt` feature 下会自动把 `device.x`（中断向量）和 `memory.x`
 （FLASH/RAM 布局）交给链接器，无需在应用侧重复提供。
 
 最小 blinky：
@@ -53,7 +53,7 @@ rustflags = ["-C", "link-arg=-Tlink.x"]
 
 use cortex_m_rt::entry;
 use panic_halt as _;
-use cw32l010_hal as hal;
+use cw32l010_rs as hal;
 use hal::prelude::*;
 
 #[entry]

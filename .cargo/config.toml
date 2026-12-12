@@ -3,7 +3,7 @@ target = "thumbv6m-none-eabi"
 
 [target.thumbv6m-none-eabi]
 # cortex-m-rt 提供 link.x，它会 INCLUDE memory.x；
-# cw32l010-pac 的 build.rs 在 rt 特性下提供 device.x（中断向量表）。
+# cw32l010-rs-pac 的 build.rs 在 rt 特性下提供 device.x（中断向量表）。
 rustflags = [
   "-C", "link-arg=-Tlink.x",
 ]

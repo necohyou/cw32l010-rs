@@ -1,14 +1,14 @@
 #![no_std]
 #![doc = include_str!("../../README.md")]
 
-//! # cw32l010-hal
+//! # cw32l010-rs
 //!
 //! 武汉芯源（WHXY）**CW32L010** 单芯片 HAL：Cortex-M0+，64 KiB Flash / 4 KiB SRAM。
 //! API 风格参考 `rp-hal` / `stm32f1xx-hal`：typestate GPIO、所有权式外设驱动、`embedded-hal 1.0`。
 //!
 //! 寄存器层由 `svd2pac` 从厂商 CMSIS-SVD 生成，见 [`pac`]。
 
-pub use cw32l010_pac as pac;
+pub use cw32l010_rs_pac as pac;
 
 pub mod adc;
 pub mod atim;

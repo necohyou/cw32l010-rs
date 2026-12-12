@@ -1,4 +1,4 @@
-//! 常用 trait 一次性导入：`use cw32l010_hal::prelude::*;`
+//! 常用 trait 一次性导入：`use cw32l010_rs::prelude::*;`
 
 pub use crate::gpio::GpioExt as _cw32l010_GpioExt;
 pub use crate::rcc::RccExt as _cw32l010_RccExt;

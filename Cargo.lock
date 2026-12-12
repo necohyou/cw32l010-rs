@@ -70,11 +70,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "790eea4361631c5e7d22598ecd5723ff611904e3344ce8720784c93e3d83d40b"
 
 [[package]]
-name = "cw32l010-hal"
+name = "cw32l010-rs"
 version = "0.1.0"
 dependencies = [
  "cortex-m",
- "cw32l010-pac",
+ "cw32l010-rs-pac",
  "embedded-hal 1.0.0",
  "embedded-hal-nb",
  "embedded-io",
@@ -82,7 +82,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cw32l010-pac"
+name = "cw32l010-rs-pac"
 version = "0.1.0"
 dependencies = [
  "cortex-m",
