@@ -13,6 +13,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Rust HAL for the WHXY CW32L010 (Cortex-M0+) microcontroller"
+repository = "https://github.com/necohyou/cw32l010-rs"
 keywords = ["no-std", "embedded", "cortex-m", "cw32l010"]
 categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc"]
 

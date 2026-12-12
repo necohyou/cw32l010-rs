@@ -29,6 +29,7 @@ authors = ["cw32l010-rs contributors"]
 edition = "2021"
 rust-version = "1.70"
 description = "Peripheral access crate for the WHXY CW32L010, generated from the vendor SVD with svd2pac"
+repository = "https://github.com/necohyou/cw32l010-rs"
 keywords = ["no_std", "embedded", "cortex-m", "cw32l010"]
 categories = ["embedded", "hardware-support", "no-std", "no-std::no-alloc"]
 license-file = "LICENSE.txt"
